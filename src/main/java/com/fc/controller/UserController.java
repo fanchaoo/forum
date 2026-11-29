@@ -96,8 +96,9 @@ public class UserController {
      * @return
      */
     @RequestMapping("/editProfile.do")
-    public String editProfile(User user){
-        System.out.println(user);
+    public String editProfile(User user, HttpSession session){
+        int sessionUid = (int) session.getAttribute("uid");
+        user.setUid(sessionUid);
         userService.updateUser(user);
         return "redirect:toMyProfile.do";
     }
